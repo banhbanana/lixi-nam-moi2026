@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>Bốc Lì Xì Đầu Năm</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Arial', sans-serif;
+    background: radial-gradient(circle at top, #ffefd5, #ffcccc);
+    text-align: center;
+    padding: 20px;
+}
+
+h1 {
+    color: #b30000;
+    font-size: 32px;
+}
+
+.container {
+    max-width: 500px;
+    margin: auto;
+    background: #fff;
+    padding: 30px 20px;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+}
+
+button {
+    width: 100%;
+    padding: 18px;
+    font-size: 20px;
+    background: linear-gradient(45deg, #e60000, #ff3333);
+    color: white;
+    border: none;
+    border-radius: 15px;
+    cursor: pointer;
+    margin-top: 20px;
+}
+
+button:disabled {
+    background: #ccc;
+    cursor: not-allowed;
+}
+
+.result {
+    margin-top: 25px;
+    font-size: 20px;
+}
+
+.music {
+    margin-top: 15px;
+    font-size: 14px;
+    color: #666;
+    cursor: pointer;
+}
+
+.firework {
+    position: fixed;
+    width: 10px;
+    height: 10px;
+    background: red;
+    border-radius: 50%;
+    animation: explode 1s linear forwards;
+}
+
+@keyframes explode {
+    0% { transform: scale(1); opacity: 1; }
+    100% { transform: scale(6); opacity: 0; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>🎉 BỐC LÌ XÌ ĐẦU NĂM 🎉</h1>
+    <p>Chúc bạn năm mới An Khang – Phát Tài 🧧</p>
+
+    <button id="btn" onclick="bocLiXi()">BỐC LÌ XÌ 🧧</button>
+
+    <div class="result">
+        <p id="chuc"></p>
+        <p id="qua"></p>
+    </div>
+
+    <div class="music" onclick="toggleMusic()">🎵 Bật / Tắt nhạc Tết</div>
+</div>
+
+<audio id="music" loop>
+    <source src="https://cdn.pixabay.com/audio/2022/02/23/audio_123d49a8c7.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+const cauChuc = [
+    "Chúc bạn một năm mới An Khang – Thịnh Vượng 🌸",
+    "Vạn sự như ý, tiền vào như nước 💰",
+    "Gia đình hạnh phúc, công việc hanh thông 🎊",
+    "Phát tài phát lộc, mọi điều suôn sẻ 🧧",
+    "Năm mới nhiều sức khỏe và niềm vui ✨"
+];
+
+const phanQua = [
+    "🧧 Lì xì 20.000đ",
+    "🧧 Lì xì 50.000đ",
+    "🧧 Lì xì 100.000đ",
+    "🎁 Phần quà may mắn",
+    "🎁 Quà đặc biệt",
+    "😆 Chúc may mắn lần sau"
+];
+
+const btn = document.getElementById("btn");
+
+if (localStorage.getItem("daBoc")) {
+    btn.disabled = true;
+    document.getElementById("qua").innerText = "🛑 Bạn đã bốc lì xì rồi!";
+}
+
+function bocLiXi() {
+    if (localStorage.getItem("daBoc")) return;
+
+    const chuc = cauChuc[Math.floor(Math.random() * cauChuc.length)];
+    const qua = phanQua[Math.floor(Math.random() * phanQua.length)];
+
+    document.getElementById("chuc").innerText = "✨ " + chuc;
+    document.getElementById("qua").innerText = "🎁 " + qua;
+
+    localStorage.setItem("daBoc", "true");
+    btn.disabled = true;
+
+    taoPhaoHoa();
+}
+
+function toggleMusic() {
+    const music = document.getElementById("music");
+    if (music.paused) music.play();
+    else music.pause();
+}
+
+function taoPhaoHoa() {
+    for (let i = 0; i < 12; i++) {
+        const fw = document.createElement("div");
+        fw.className = "firework";
+        fw.style.left = Math.random() * window.innerWidth + "px";
+        fw.style.top = Math.random() * window.innerHeight + "px";
+        document.body.appendChild(fw);
+        setTimeout(() => fw.remove(), 1000);
+    }
+}
+</script>
+
+</body>
+</html>
